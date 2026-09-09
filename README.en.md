@@ -52,14 +52,14 @@ The skill is a single file. The Russian version lives at the root, the English o
 **Globally (all projects):**
 
 ```bash
-git clone https://github.com/leonidgodnik-debug/mockup-first.git ~/.claude/skills/mockup-first
+git clone https://github.com/leogodnik/mockup-first.git ~/.claude/skills/mockup-first
 cp ~/.claude/skills/mockup-first/en/SKILL.md ~/.claude/skills/mockup-first/SKILL.md
 ```
 
 **In one project only:**
 
 ```bash
-git clone https://github.com/leonidgodnik-debug/mockup-first.git .claude/skills/mockup-first
+git clone https://github.com/leogodnik/mockup-first.git .claude/skills/mockup-first
 cp .claude/skills/mockup-first/en/SKILL.md .claude/skills/mockup-first/SKILL.md
 ```
 

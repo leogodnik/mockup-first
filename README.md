@@ -49,13 +49,13 @@
 **Глобально (во всех проектах):**
 
 ```bash
-git clone https://github.com/leonidgodnik-debug/mockup-first.git ~/.claude/skills/mockup-first
+git clone https://github.com/leogodnik/mockup-first.git ~/.claude/skills/mockup-first
 ```
 
 **Только в одном проекте:**
 
 ```bash
-git clone https://github.com/leonidgodnik-debug/mockup-first.git .claude/skills/mockup-first
+git clone https://github.com/leogodnik/mockup-first.git .claude/skills/mockup-first
 ```
 
 **Английская версия.** После клонирования замените `SKILL.md` на английский:
