@@ -92,3 +92,11 @@ is unavailable, the skill saves the file and opens it in a browser.
 ## License
 
 [MIT](LICENSE)
+
+## Author
+
+Built by the author of the Telegram channel
+[@financialpostpunk](https://t.me/financialpostpunk) — on vibe-coding and vibe-boarding
+for finance people: getting AI to build working tools instead of pretty excuses.
+
+**[Subscribe to the channel →](https://t.me/financialpostpunk)**
