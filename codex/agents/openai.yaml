@@ -1,0 +1,7 @@
+interface:
+  display_name: mockup-first
+  short_description: Сначала кликабельный макет, потом код
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools: []

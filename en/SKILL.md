@@ -44,11 +44,9 @@ A noticeable change gets a mockup. A one-off tweak goes straight to code.
 
 ## Neighboring skills
 
-- Material for students — `course-handout` handles it: the published page *is* the
-  deliverable there, so no separate mockup is needed.
-- Not yet decided what to build — `superpowers:brainstorming` comes first.
-- `frontend-design` and `make-interfaces-feel-better` apply while building the mockup,
-  not instead of it.
+- Not yet decided what to build — talk the idea through with the person first, then
+  the mockup.
+- UI design skills, if installed, apply while building the mockup, not instead of it.
 
 ## Excuses that do not work
 

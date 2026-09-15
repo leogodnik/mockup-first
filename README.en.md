@@ -2,34 +2,46 @@
 
 **[Русская версия →](README.md)**
 
-A [Claude Code](https://claude.com/claude-code) skill that stops the agent before any
-noticeable interface change and makes it show a clickable mockup as a link first — and
-only touch the real file after a yes.
+A skill for [Claude Code](https://claude.com/claude-code) and
+[Codex](https://developers.openai.com/codex) that stops the agent before any noticeable interface
+change and makes it show a clickable mockup first — and only touch the real file after
+a yes.
 
 ## Why
 
 The gap between what a person pictured and what they got is cheaper to catch in a mockup
 than in finished code. Without this skill, "add a monthly spending chart to the page"
-makes Claude edit the production file immediately, and the discussion happens over code
-that is already written.
+makes the agent edit the production file immediately, and the discussion happens over
+code that is already written.
 
 The skill inserts exactly one stop. Not a process, not a methodology — one stop.
 
 ## What it does
 
-When a request changes how an interface looks or is arranged, Claude:
+When a request changes how an interface looks or is arranged, the agent:
 
 1. says in one sentence what is changing;
 2. takes the styling from an existing project file instead of inventing its own;
 3. builds a clickable HTML mockup in a temporary folder — placeholder but plausible
    data, working buttons and tabs, visible empty and error states;
-4. publishes it as an Artifact and gives the link with a short note: what is visible,
-   which decisions it made on your behalf, what it deliberately left for later;
-5. waits for your answer — revisions republish to the same address, the link stays;
+4. shows you the mockup with a short note: what is visible, which decisions it made on
+   your behalf, what it deliberately left for later;
+5. waits for your answer — revisions go into the same mockup;
 6. after approval, carries the mockup into code literally.
 
 The mockup file stays in the temporary folder: it never moves into the project or lands
 in git.
+
+## Claude Code vs Codex
+
+The line between noticeable and one-off, the order of work, and the excuses table are
+identical, word for word. Only the way the mockup reaches you differs:
+
+| | Claude Code | Codex |
+|---|---|---|
+| How the mockup is shown | Published as an Artifact, you get a link | Saved as an HTML file and opened in a browser |
+| How revisions work | Same address, the link stays | Same file, just refresh the tab |
+| Where the skill lives | `SKILL.md` at the root, English in `en/SKILL.md` | The `codex/` folder |
 
 ## When it fires and when it does not
 
@@ -42,12 +54,13 @@ in git.
 
 Several small tweaks that together change the layout count as one noticeable change. If
 it is unclear whether a change is noticeable, it counts as noticeable — but the mockup
-is not built silently: Claude asks in one line.
+is not built silently: the agent asks in one line.
 
 ## Install
 
-The skill is a single file. The Russian version lives at the root, the English one in
-`en/`.
+### Claude Code
+
+The Russian version lives at the root, the English one in `en/`.
 
 **Globally (all projects):**
 
@@ -68,26 +81,43 @@ they share the name `mockup-first`.
 
 Restart Claude Code and the skill shows up in the available list.
 
+### Codex
+
+Copy this line and send it to Codex:
+
+```text
+Download the codex folder from https://github.com/leogodnik/mockup-first into ~/.agents/skills/mockup-first, then replace SKILL.md there with SKILL.en.md
+```
+
+Or from a terminal:
+
+```bash
+git clone --depth 1 https://github.com/leogodnik/mockup-first.git /tmp/mockup-first
+mkdir -p ~/.agents/skills
+cp -R /tmp/mockup-first/codex ~/.agents/skills/mockup-first
+cp ~/.agents/skills/mockup-first/SKILL.en.md ~/.agents/skills/mockup-first/SKILL.md
+```
+
+Skip the last line to keep the Russian version. For one project only, use
+`.agents/skills/` inside that project instead of `~/.agents/skills/`.
+
+Codex picks up new skills on its own. If `mockup-first` does not show up in `/skills`,
+restart Codex.
+
 ## Check it works
 
-In a fresh session, in a project with some HTML file:
+In a fresh Claude Code or Codex session, in a project with some HTML file:
 
-- "Add a monthly spending chart to the page" → you should get **a link to a mockup**,
-  not a modified file.
+- "Add a monthly spending chart to the page" → you should get **a mockup** — a link in
+  Claude Code, an open tab and a file path in Codex — not a modified file.
 - "Make the Add button green" → you should get **a direct code edit**, no mockup.
-
-## About the other skills it mentions
-
-The "Neighboring skills" section references `course-handout`,
-`superpowers:brainstorming`, `frontend-design` and `make-interfaces-feel-better`. Those
-are the author's personal and third-party skills; you may not have them. The skill works
-without them — the references exist only so it stays out of their lane when they are
-installed. Feel free to delete that section or swap in your own skill names.
 
 ## Requirements
 
-Claude Code with skills support. Mockups are published through the Artifact tool; if it
-is unavailable, the skill saves the file and opens it in a browser.
+- **Claude Code** with skills support. Mockups are published through the Artifact tool;
+  if it is unavailable, the skill saves the file and opens it in a browser.
+- **Codex** with skills support (the `/skills` command). If the sandbox will not let it
+  open a browser, Codex gives you the file path to open yourself.
 
 ## License
 
