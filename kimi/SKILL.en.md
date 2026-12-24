@@ -37,9 +37,9 @@ A noticeable change gets a mockup. A one-off tweak goes straight to code.
    visible, which decisions you made on the person's behalf, what you deliberately left
    for later. If the browser does not open, give the path so the person can open it —
    but do not drop the step.
-5. Wait for an answer — end your turn here. Only what the person typed or picked counts:
-   a question that was auto-dismissed or skipped (for example, in "Never Ask" mode) is not
-   a yes. Revisions go into the same file at the same path; the person only
+5. Wait for an answer — end your turn here. Only what the person typed or picked counts.
+   "Never Ask" mode does not cancel this stop: do not decide for the person, show the mockup
+   and stop. A skipped or unanswered question is not a yes. Revisions go into the same file at the same path; the person only
    needs to refresh the tab. Never slip into code silently.
 6. After a yes, carry the approved version over literally: layout, labels and states
    match the mockup. The only deviations are ones you were asked for.

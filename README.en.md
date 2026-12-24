@@ -44,8 +44,8 @@ identical. What differs is how the mockup reaches you:
 | How revisions work | Same address, the link stays | Same file, just refresh the tab | Same as Codex |
 | Where the skill lives | `SKILL.md` at the root, English in `en/SKILL.md` | The `codex/` folder | The `kimi/` folder |
 
-The Kimi version adds one rule: a question that closed by itself ("Never Ask" mode) does
-not count as approval of the mockup.
+The Kimi version adds one rule: even in "Never Ask" mode the agent does not decide for
+you — it shows the mockup and waits for your answer.
 
 ## When it fires and when it does not
 
@@ -119,11 +119,15 @@ Download the kimi folder from https://github.com/leogodnik/mockup-first into ~/.
 Or from a terminal:
 
 ```bash
-git clone --depth 1 https://github.com/leogodnik/mockup-first.git /tmp/mockup-first-kimi
-mkdir -p ~/.kimi-code/skills
-cp -R /tmp/mockup-first-kimi/kimi ~/.kimi-code/skills/mockup-first
+tmp=$(mktemp -d)
+git clone --depth 1 https://github.com/leogodnik/mockup-first.git "$tmp"
+mkdir -p ~/.kimi-code/skills/mockup-first
+cp "$tmp"/kimi/SKILL*.md ~/.kimi-code/skills/mockup-first/
 cp ~/.kimi-code/skills/mockup-first/SKILL.en.md ~/.kimi-code/skills/mockup-first/SKILL.md
 ```
+
+If you have `KIMI_CODE_HOME` set, use its value instead of `~/.kimi-code`. Running the same
+commands again updates the skill.
 
 Skip the last line to keep the Russian version. For one project only, use
 `.kimi-code/skills/` inside that project instead of `~/.kimi-code/skills/`.

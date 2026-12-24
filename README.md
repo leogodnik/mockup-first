@@ -41,8 +41,8 @@
 | Как идут правки | Тот же адрес, ссылка не меняется | Тот же файл, достаточно обновить вкладку | Так же, как Codex |
 | Где лежит скилл | `SKILL.md` в корне, английский — `en/SKILL.md` | Папка `codex/` | Папка `kimi/` |
 
-В версии для Kimi есть одна добавка: вопрос, который закрылся сам (режим «Never Ask»),
-не считается согласием на макет.
+В версии для Kimi есть одна добавка: даже в режиме «Never Ask» агент не решает за вас —
+показывает макет и ждёт ответа.
 
 ## Когда срабатывает и когда нет
 
@@ -124,10 +124,14 @@ Codex подхватывает новые скиллы сам. Если `mockup-
 Или из терминала:
 
 ```bash
-git clone --depth 1 https://github.com/leogodnik/mockup-first.git /tmp/mockup-first-kimi
-mkdir -p ~/.kimi-code/skills
-cp -R /tmp/mockup-first-kimi/kimi ~/.kimi-code/skills/mockup-first
+tmp=$(mktemp -d)
+git clone --depth 1 https://github.com/leogodnik/mockup-first.git "$tmp"
+mkdir -p ~/.kimi-code/skills/mockup-first
+cp "$tmp"/kimi/SKILL*.md ~/.kimi-code/skills/mockup-first/
 ```
+
+Если у вас задана переменная `KIMI_CODE_HOME`, вместо `~/.kimi-code` берите её значение.
+Повторный запуск тех же команд обновляет скилл.
 
 **Только в одном проекте** — вместо `~/.kimi-code/skills/` положите папку в `.kimi-code/skills/`
 внутри проекта.
